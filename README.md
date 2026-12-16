@@ -2,9 +2,9 @@
 
 **KSP 7.0 project (Jun-Jul 2026), hosted by IIT Bombay**
 
-Dark matter subhalos passing near a stellar stream can carve gaps into it. This project (1) measures GD-1 from Gaia DR3 and detects candidate gaps with quantified uncertainty, (2) applies a comparable pipeline to six other streams, and (3) predicts how many subhalo encounters each stream should have experienced, using Milky Way-analog halos from IllustrisTNG50-1.
+Dark matter subhalos passing near a stellar stream can carve gaps into it. This project (1) selected GD-1 from Gaia DR3 and detects candidate underdensities, (2) applies a comparable pipeline to six other streams, and (3) predicts how many subhalo encounters each stream should have experienced, using Milky Way-analog halos from IllustrisTNG50-1.
 
-A formal observed-vs-predicted comparison (and a CDM vs. WDM test) is **not** part of this repository; see [Limitations and future work](#limitations-and-future-work).
+**Note**: A formal observed-vs-predicted comparison (and a CDM vs. WDM test) is **not** part of this repository; see [Limitations and future work](#limitations-and-future-work).
 
 ## Headline results
 
