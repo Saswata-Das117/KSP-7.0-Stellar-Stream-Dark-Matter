@@ -2,15 +2,15 @@
 
 **KSP 7.0 project (Jun-Jul 2026), hosted by IIT Bombay**
 
-Dark matter subhalos passing near a stellar stream can carve gaps into it. This project (1) selected GD-1 from Gaia DR3 and detects candidate underdensities, (2) applies a comparable pipeline to six other streams, and (3) predicts how many subhalo encounters each stream should have experienced, using Milky Way-analog halos from IllustrisTNG50-1.
+Dark matter subhalos that pass close to a stellar stream can punch gaps into it. This project looks for such gaps and asks how many encounters we should expect. It selects the GD-1 stream from Gaia DR3 and searches it for candidate underdensities, applies a comparable pipeline to six other streams, and uses Milky Way-analog halos from IllustrisTNG50-1 to predict how many subhalo encounters each stream should have experienced.
 
 **Note**: A formal observed-vs-predicted comparison (and a CDM vs. WDM test) is **not** part of this repository; see [Limitations and future work](#limitations-and-future-work).
 
 ## Headline results
 
-- **GD-1:** 722 members from 3.0M Gaia DR3 stars; Monte Carlo over proper-motion errors gives 643 (+35/-34) members with 0 failed realizations. Two candidate gaps recovered in 93% and 99% of realizations.
-- **Six other streams:** 13 candidate gaps in total; the strongest are in Indus (7.9 sigma) and C-12 (7.5 sigma).
-- **Encounter-rate predictions:** predicted rates range from a median of 0.032 encounters per kpc (Orphan, with encounters in 98% of the 103 TNG50-1 halos) to zero (NGC 6397, Ylgr, C-12), because each stream's orbit, age and subhalo relative speeds enter the calculation.
+- **GD-1:** The pipeline narrows 3.0M Gaia DR3 stars to 722 members. Perturbing the proper motions within their errors (Monte Carlo) gives 643 (+35/-34) members with no failed realizations. Two candidate gaps are recovered in 93% and 99% of realizations.
+- **Six other streams:** 13 candidate gaps in total. The strongest are in Indus (7.9 sigma) and C-12 (7.5 sigma).
+- **Encounter rates:** Predictions vary widely between streams. Orphan has the highest median rate (0.032 encounters per kpc, with encounters in 98% of the 103 TNG50-1 halos), while NGC 6397, Ylgr and C-12 have a median of zero. The differences come from each stream's orbit, age and the speeds of the subhalos it meets.
 
   
 ## Repository structure
@@ -33,7 +33,7 @@ Run the notebooks in order (1, 2, 3). Large inputs (Gaia, TNG50) are not committ
 
 ## Notebook 1: GD-1 membership and gaps
 
-**Pipeline:** CMD/isochrone cut, proper-motion cut (GD1Koposov10 frame), spatial footprint cut, KDE density selection, iterative polynomial track fit, width cut, density profile, gap detection.
+**Pipeline:** Starting from Gaia DR3, the pipeline applies a CMD/isochrone cut, a proper-motion cut (in the GD1Koposov10 frame), a spatial footprint cut, and a KDE density selection. It then fits the stream track iteratively with a polynomial, applies a width cut, builds a density profile along the stream, and detects gaps.
 
 Run on the full footprint (25 RA/Dec tiles):
 
@@ -55,11 +55,11 @@ Run on the full footprint (25 RA/Dec tiles):
 | -41.8 deg | 8.2 deg | 2.7 sigma | 93% | 2.65 | 0.65 deg |
 | -20.8 deg | 7.5 deg | 4.0 sigma | 99% | 3.86 | 0.53 deg |
 
-Note: the Monte Carlo member count sits below the nominal count partly because the catalogue proper motions already carry Gaia errors and are perturbed again (double noise), so the MC spread should be read as conservative.
+Note: the Monte Carlo member count (643) sits below the nominal count (722), partly because the catalogue proper motions already include Gaia errors, and the Monte Carlo perturbs them a second time. The resulting spread is therefore conservative.
 
 ## Notebook 2: multi-stream track and gaps
 
-The same selection, a sigma-clipped iterative track fit (polynomial order 3, MAD width estimate with a `curve_fit` fallback), and a multi-scale gap finder with edge exclusion and overlap-based deduplication ranked by significance.
+Each stream goes through the same selection as GD-1. The track is fitted with an iterative, sigma-clipped polynomial (order 3), with the width estimated from the MAD and a `curve_fit` fallback. Gaps are then found at multiple scales, excluding the stream ends, merging overlapping detections, and ranking the results by significance.
 
 | Stream | On track / input | Track width (deg) | Candidate gaps | Strongest gap |
 |---|---|---|---|---|
@@ -70,12 +70,12 @@ The same selection, a sigma-clipped iterative track fit (polynomial order 3, MAD
 | NGC6397-I21 | 677 / 691 | 2.55 | 2 | 2.2 sigma |
 | Jhelum-a-B19 | 811 / 986 | 1.56 | 1 | 2.8 sigma |
 
-13 candidate gaps in total. These are candidates from a density-based detector, not confirmed perturbations.
+In total, 13 candidate gaps were found. These come from a density-based detector and should be read as candidates, not confirmed perturbations.
 
 ## Notebook 3: stream ages and encounter rates
 
-- **Ages:** estimated by length matching with Fardal-spray models (following Lu et al. 2026), validated against published ages. Where no published age exists (Ylgr, C-12), the fitted age is used.
-- **Encounter rates:** per-stream orbital shells from a 5 Gyr orbit integration, per-subhalo relative speeds from TNG, and the stream age above. 103 Milky Way-analog halos (1-2e12 Msun) from IllustrisTNG50-1, with subhalos of 1e6-1e9 Msun.
+- **Ages:** Estimated by matching simulated stream lengths (Fardal spray models, following Lu et al. 2026) and checked against published ages. For Ylgr and C-12, which have no published age, the fitted age is used.
+- **Encounter rates:** Combine each stream's orbital shell (from a 5 Gyr orbit integration), the relative speeds of subhalos from TNG, and the stream age above. The host halos are 103 Milky Way analogs (1-2e12 Msun) from IllustrisTNG50-1, with subhalos of 1e6-1e9 Msun.
 
 | Stream | Lu et al. age (Gyr) | Fitted age (Gyr) | Age used (Gyr) | Median rate (encounters per kpc) | Halos with encounters |
 |---|---|---|---|---|---|
@@ -86,7 +86,7 @@ The same selection, a sigma-clipped iterative track fit (polynomial order 3, MAD
 | Ylgr | none | 1.18 (0.54-2.58) | 1.18 | 0 | 34% |
 | C-12 | none | 0.13 (0.07-0.22) | 0.13 | 0 | 6% |
 
-Rates are in encounters per kpc of stream. A median rate of 0 means fewer than half of the host halos produce any encounter for that stream.
+Rates are in encounters per kpc of stream. A median of 0 means that fewer than half of the host halos produce any encounter for that stream.
 
 ## Limitations and future work
 
